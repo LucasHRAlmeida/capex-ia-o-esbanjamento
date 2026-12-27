@@ -30,7 +30,7 @@ export const pt = {
     literacia: "Literacia",
   },
   footer: {
-    left: "Dr. Lucas HR Almeida · Iniciativa VIA · Lavras, 24 de setembro de 2026",
+    left: "Dr Lucas HR Almeida · Iniciativa VIA · Lavras, 24 de setembro de 2026",
     right: "Nil satis nisi optimum.",
   },
   hero: {
@@ -285,7 +285,7 @@ export const pt = {
     ],
     thesis:
       "Tese do autor: o que importa é a tecnologia necessária, o suficiente — não o exagero. A auditoria preserva essa hipótese sem converter expectativa humana em certeza numérica.",
-    name: "Dr. Lucas HR Almeida",
+    name: "Dr Lucas HR Almeida",
     role: "Médico · Iniciativa VIA · Human-gate · Lavras, Minas Gerais",
     notes:
       "Manifesto de origem: repositório capex-ia-o-esbanjamento, 24 de setembro de 2026. Auditoria econômica: 1º de outubro de 2026. Soberania informacional em iniciativa-via.com.",
@@ -435,7 +435,7 @@ export const pt = {
       },
       autor: {
         title: "Quem assina",
-        body: "Dr. Lucas HR Almeida, médico, Iniciativa VIA, Lavras. Manifesto em 24 de setembro de 2026; auditoria em 1º de outubro. Human-gate: a página conserva a tese sem converter expectativa humana em certeza numérica.",
+        body: "Dr Lucas HR Almeida, médico, Iniciativa VIA, Lavras. Manifesto em 24 de setembro de 2026; auditoria em 1º de outubro. Human-gate: a página conserva a tese sem converter expectativa humana em certeza numérica.",
         followUps: ["O que é o título?", "O que esta página não prova?"],
       },
     },

@@ -48,6 +48,6 @@ O 2,7× só cobre um ano. A série está em [`dados.json`](dados.json).
 
 ## Assinatura
 
-Dr. Lucas HR Almeida · Médico · Iniciativa VIA · Lavras · 24 de setembro de 2026
+Dr Lucas HR Almeida · Médico · Iniciativa VIA · Lavras · 24 de setembro de 2026
 
 Nil satis nisi optimum.

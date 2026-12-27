@@ -31,7 +31,7 @@ export const en: Dict = {
     literacia: "Literacy",
   },
   footer: {
-    left: "Dr. Lucas HR Almeida · VIA Initiative · Lavras, Brazil, September 24, 2026",
+    left: "Dr Lucas HR Almeida · VIA Initiative · Lavras, Brazil, September 24, 2026",
     right: "Nil satis nisi optimum.",
   },
   hero: {
@@ -286,7 +286,7 @@ export const en: Dict = {
     ],
     thesis:
       "Author's thesis: what matters is the necessary technology, enough — not excess. The audit preserves this hypothesis without converting human expectation into numerical certainty.",
-    name: "Dr. Lucas HR Almeida",
+    name: "Dr Lucas HR Almeida",
     role: "Physician · VIA Initiative · Human-gate · Lavras, Minas Gerais",
     notes:
       "Origin manifesto: repository capex-ia-o-esbanjamento, September 24, 2026. Economic audit: October 1, 2026. Informational sovereignty at iniciativa-via.com.",
@@ -436,7 +436,7 @@ export const en: Dict = {
       },
       autor: {
         title: "Who signs",
-        body: "Dr. Lucas HR Almeida, physician, VIA Initiative, Lavras. Manifesto on September 24, 2026; audit on October 1. Human-gate: the page keeps the thesis without converting human expectation into numerical certainty.",
+        body: "Dr Lucas HR Almeida, physician, VIA Initiative, Lavras. Manifesto on September 24, 2026; audit on October 1. Human-gate: the page keeps the thesis without converting human expectation into numerical certainty.",
         followUps: ["What is the title?", "What does this page not prove?"],
       },
     },
