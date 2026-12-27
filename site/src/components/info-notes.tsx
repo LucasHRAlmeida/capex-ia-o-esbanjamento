@@ -1,4 +1,4 @@
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { useI18n, type Lang } from "../i18n";
 
 /**
@@ -114,10 +114,14 @@ export const INFO_NOTES: Record<string, Note> = {
 export function InfoNotes({ ids }: { ids: string[] }) {
   const { lang } = useI18n();
   const [open, setOpen] = useState<string | null>(null);
+  const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const notes = ids.filter((id) => INFO_NOTES[id]);
   if (!notes.length) return null;
-  const current = open ? INFO_NOTES[open]?.[lang] : null;
+  const close = (id: string) => {
+    triggerRefs.current[id]?.focus();
+    setOpen(null);
+  };
   return (
     <div className="mt-5">
       <div className="flex flex-wrap gap-2">
@@ -127,6 +131,7 @@ export function InfoNotes({ ids }: { ids: string[] }) {
           return (
             <button
               key={id}
+              ref={(el) => { triggerRefs.current[id] = el; }}
               type="button"
               aria-expanded={expanded}
               aria-controls={`${uid}-${id}`}
@@ -141,26 +146,32 @@ export function InfoNotes({ ids }: { ids: string[] }) {
           );
         })}
       </div>
-      {current && open && (
-        <div
-          id={`${uid}-${open}`}
-          role="region"
-          aria-label={`${OPEN[lang]} ${current.title}`}
-          className="mt-3 max-w-3xl border border-line bg-ink p-5"
-        >
-          <p className="text-xs tracking-wide text-brass uppercase">{DATE[lang]}</p>
-          <h3 className="mt-2 font-serif text-2xl text-bone">{current.title}</h3>
-          <p className="mt-3 leading-relaxed text-bone-dim">{current.body}</p>
-          <button
-            type="button"
-            onClick={() => setOpen(null)}
-            onKeyDown={(e) => { if (e.key === "Escape") setOpen(null); }}
-            className="mt-4 inline-flex min-h-11 items-center border border-line px-3 py-2 text-sm text-muted hover:border-oxide hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oxide"
+      {notes.map((id) => {
+        const note = INFO_NOTES[id]![lang];
+        const expanded = open === id;
+        return (
+          <div
+            key={id}
+            id={`${uid}-${id}`}
+            role="region"
+            aria-label={`${OPEN[lang]} ${note.title}`}
+            hidden={!expanded}
+            className="mt-3 max-w-3xl border border-line bg-ink p-5"
           >
-            {CLOSE[lang]}
-          </button>
-        </div>
-      )}
+            <p className="text-xs tracking-wide text-brass uppercase">{DATE[lang]}</p>
+            <h3 className="mt-2 font-serif text-2xl text-bone">{note.title}</h3>
+            <p className="mt-3 leading-relaxed text-bone-dim">{note.body}</p>
+            <button
+              type="button"
+              onClick={() => close(id)}
+              onKeyDown={(e) => { if (e.key === "Escape") close(id); }}
+              className="mt-4 inline-flex min-h-11 items-center border border-line px-3 py-2 text-sm text-muted hover:border-oxide hover:text-bone focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-oxide"
+            >
+              {CLOSE[lang]}
+            </button>
+          </div>
+        );
+      })}
     </div>
   );
 }
