@@ -1,6 +1,6 @@
 # TESE — O capex de IA não se sustenta
 
-**Assinada por:** Dr. Lucas HR Almeida · Médico · Iniciativa VIA · São Paulo
+**Assinada por:** Dr Lucas HR Almeida · Médico · Iniciativa VIA · São Paulo
 **Data:** 24 de setembro de 2026
 
 ---
@@ -35,4 +35,4 @@ A posição "capex insustentável" é defensável como tese de risco, perigosa c
 
 ---
 
-*Dr. Lucas HR Almeida · 24 de setembro de 2026*
+*Dr Lucas HR Almeida · 24 de setembro de 2026*

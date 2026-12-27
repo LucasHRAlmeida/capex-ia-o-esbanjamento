@@ -3,6 +3,7 @@ import manifesto from "../../TESE.md?raw";
 import { FaqDock, FaqProvider, FaqTeaser } from "./components/faq-bot";
 import { CapexChart, CoverageChart, DeprecChart } from "./components/ledger-charts";
 import { Simulator } from "./components/simulator";
+import { InfoNotes } from "./components/info-notes";
 import { LanguageSwitcher, useI18n } from "./i18n";
 import {
   CAPEX,
@@ -198,6 +199,7 @@ function Tese() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="01" title={t.tese.title} />
         <p className="mt-6 max-w-3xl border-l-2 border-brass pl-4 text-bone-dim">{t.tese.intro}</p>
+        <InfoNotes ids={["titularidade", "corpus"]} />
         <div className="mt-10 grid gap-px bg-line md:grid-cols-2">
           {t.tese.claims.map((claim) => (
             <Claim key={claim.n} n={claim.n} title={claim.title} body={claim.body} />
@@ -226,6 +228,7 @@ function Contas() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="02" title={t.contas.title} />
         <p className="mt-6 max-w-3xl text-bone-dim">{t.contas.intro}</p>
+        <InfoNotes ids={["capex", "cenarios", "cobertura", "perimetro", "hyperscaler"]} />
         <div className="mt-8 border border-line bg-ink p-4 md:p-6">
           <CapexChart />
           <p className="mt-3 text-sm text-muted">{t.contas.chartNote}</p>
@@ -289,6 +292,7 @@ function Revisao() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="03" title={t.revisao.title} />
         <p className="mt-6 max-w-3xl text-bone-dim">{t.revisao.intro}</p>
+        <InfoNotes ids={["roi", "probabilidades"]} />
         <ol className="mt-10 divide-y divide-line border-y border-line">
           {t.revisao.fixes.map((fix, index) => (
             <Fix key={fix.title} n={`0${index + 1}`} title={fix.title} body={fix.body} />
@@ -306,6 +310,7 @@ function Metodo() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="04" title={t.metodo.title} />
         <p className="mt-6 max-w-3xl text-bone-dim">{t.metodo.intro}</p>
+        <InfoNotes ids={["benchmark", "fontes", "spv-divida"]} />
         <div className="mt-8 grid gap-px bg-line md:grid-cols-2">
           {t.metodo.sources.map((source, index) => (
             <article key={SOURCE_HREFS[index]} className="bg-ink p-6">
@@ -357,6 +362,7 @@ function Esteira() {
     <section id="esteira" className="scroll-mt-28 border-b border-line bg-panel">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="05" title={t.esteira.title} />
+        <InfoNotes ids={["depreciacao", "vida-util"]} />
         <div className="mt-8 grid gap-10 lg:grid-cols-2">
           <div className="border border-line bg-ink p-4 md:p-6">
             <DeprecChart />
@@ -397,6 +403,7 @@ function SimuladorSection() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="06" title={t.simulador.title} />
         <p className="mt-6 max-w-3xl text-bone-dim">{t.simulador.intro}</p>
+        <InfoNotes ids={["simulador"]} />
         <div className="mt-8">
           <Simulator />
         </div>
@@ -412,6 +419,7 @@ function Escolas() {
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="07" title={t.escolas.title} />
         <p className="mt-6 max-w-3xl text-sm text-muted">{t.escolas.intro}</p>
+        <InfoNotes ids={["escolas"]} />
         <ol className="mt-8 divide-y divide-line border-y border-line">
           {t.escolas.list.map((escola, index) => (
             <li key={index} className="grid gap-2 py-5 md:grid-cols-12 md:gap-6">
@@ -438,6 +446,7 @@ function Estatuto() {
     <section id="estatuto" className="scroll-mt-28">
       <div className="mx-auto max-w-6xl px-5 py-16 md:py-20">
         <SectionMark n="08" title={t.estatuto.title} />
+        <InfoNotes ids={["estatutos", "leitor"]} />
         <div className="mt-8 grid gap-px bg-line md:grid-cols-2">
           {t.estatuto.status.map((item) => (
             <Status key={item.k} k={item.k} body={item.body} />
