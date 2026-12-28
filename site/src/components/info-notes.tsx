@@ -11,9 +11,9 @@ import { useI18n, type Lang } from "../i18n";
 type Note = Record<Lang, { title: string; body: string }>;
 
 const DATE: Record<Lang, string> = {
-  pt: "Complemento de 27/12/2026 · proposta de Rafa, para revisão",
-  en: "Complement dated 2026-12-27 · proposed by Rafa, for review",
-  es: "Complemento del 27/12/2026 · propuesta de Rafa, para revisión",
+  pt: "Complemento de 27/12/2026",
+  en: "Complement dated 2026-12-27",
+  es: "Complemento del 27/12/2026",
 };
 const CLOSE: Record<Lang, string> = { pt: "Fechar explicação", en: "Close explanation", es: "Cerrar explicación" };
 const OPEN: Record<Lang, string> = { pt: "Explicação:", en: "Explanation:", es: "Explicación:" };
